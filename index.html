@@ -524,7 +524,18 @@
 .ambient-field{position:fixed!important;inset:0!important;pointer-events:none!important;z-index:1!important;overflow:hidden!important;width:100vw!important;height:100vh!important;}
 #ambientCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;}
 
-</style>
+
+    /* Project overview cards share the existing art frame and type themes. */
+    .portfolio-overview { --overview-accent:#9fbfff; }
+    .portfolio-overview[data-art="data"] { --overview-accent:#a8e9ff; }
+    .portfolio-overview[data-art="cyber"] { --overview-accent:#dfbeff; }
+    .portfolio-overview-content { position:absolute;z-index:2;inset:8% 6% 23%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(10px,2.5vw,20px); }
+    .portfolio-overview-content>strong { font-size:clamp(1rem,3vw,2rem);color:#f3f8ff; }
+    .portfolio-overview-mark { color:var(--overview-accent);font-size:clamp(2rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1; }
+    .portfolio-overview-tags { display:flex;flex-wrap:wrap;justify-content:center;gap:6px; }
+    .portfolio-overview-tags>span { font-size:clamp(.63rem,1.3vw,.77rem);padding:.35em .65em;border:1px solid rgba(190,213,255,.26);border-radius:999px;color:#d5e4f8;background:#101a2b; }
+
+  </style>
 </head>
 <body>
   <div class="ambient-field" id="ambientField" aria-hidden="true"></div>
@@ -624,12 +635,70 @@
         <div class="section-head projects-intro reveal from-left">
           <div class="kicker">03 — Projects</div>
           <h2>Work that shows how I think.</h2>
-          <p>Three projects. Three different problems. The common thread is turning ideas into something you can actually use.</p>
+          <p>Selected work in data analysis, software engineering, and cybersecurity education.</p>
         </div>
 
+        <article class="project-slide reveal" data-type="data" id="egypt-household-income">
+          <div class="project-copy">
+            <div class="project-index">01 / 07</div><div class="project-label">Data Analysis &amp; Machine Learning</div>
+            <h3>Egypt Household Income Analysis</h3>
+            <p>A DEPI capstone studying how education, employment, housing, and location relate to income per person in Egypt. I led the five-person team.</p>
+            <div class="project-bullets"><div><b aria-hidden="true">•</b><span>Joined household and individual records from Egypt’s 2021 household survey and calculated survey-weighted indicators.</span></div><div><b aria-hidden="true">•</b><span>The team built interactive reports and an XGBoost classifier for household economic categories.</span></div></div>
+            <div class="project-tech"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">XGBoost</span></div>
+            <div class="project-actions"><a class="btn btn-primary" href="https://egypt-household-income-dashboard-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Live Dashboard ↗</a><a class="btn btn-secondary" href="https://github.com/AbdulmonimFarrag/Socioeconomic-Factors-Associated-with-Household-Income-per-Capita-in-Egypt" target="_blank" rel="noopener noreferrer">Project Repository ↗</a></div>
+          </div>
+          <div class="project-visual interact-art" aria-hidden="true"><div class="art-frame portfolio-overview" data-art="data">
+            <div class="art-grid"></div><div class="art-glow one"></div><div class="art-glow two"></div>
+            <div class="portfolio-overview-content"><span class="portfolio-overview-mark">2021</span><strong>Egypt Household Survey</strong><div class="portfolio-overview-tags"><span>Households</span><span>Individuals</span><span>Weighted indicators</span></div></div>
+            <div class="art-caption"><div><small>Project overview</small><strong>Data Analysis &amp; Machine Learning</strong></div><span>↗</span></div>
+          </div></div>
+        </article>
+        <article class="project-slide reveal" data-type="software" id="parknova">
+          <div class="project-copy">
+            <div class="project-index">02 / 07</div><div class="project-label">Software Engineering · University Team Project</div>
+            <h3>ParkNova — Smart Campus Parking</h3>
+            <p>A university team prototype for managing vehicle permits, parking availability, and guest access on campus.</p>
+            <div class="project-bullets"><div><b aria-hidden="true">•</b><span>Translated requirements into UML models for the parking and visitor workflows.</span></div><div><b aria-hidden="true">•</b><span>Prototyped digital permits, space availability, and visitor access.</span></div></div>
+            <div class="project-tech"><span class="chip">Python</span><span class="chip">UML</span><span class="chip">Requirements Analysis</span><span class="chip">Web Prototype</span></div>
+            <div class="project-actions"><a class="btn btn-primary" href="https://github.com/FaridaFarag588/Smart-Campus-Parking-System-" target="_blank" rel="noopener noreferrer">Team Repository ↗</a></div>
+          </div>
+          <div class="project-visual interact-art" aria-hidden="true"><div class="art-frame portfolio-overview" data-art="software">
+            <div class="art-grid"></div><div class="art-glow one"></div><div class="art-glow two"></div>
+            <div class="portfolio-overview-content"><span class="portfolio-overview-mark">P</span><strong>ParkNova</strong><div class="portfolio-overview-tags"><span>Parking permits</span><span>Space availability</span><span>Guest access</span></div></div>
+            <div class="art-caption"><div><small>Project overview</small><strong>Software Engineering · University Team Project</strong></div><span>↗</span></div>
+          </div></div>
+        </article>
+        <article class="project-slide reveal" data-type="software" id="gofoo">
+          <div class="project-copy">
+            <div class="project-index">03 / 07</div><div class="project-label">Software Engineering</div>
+            <h3>GoFoo — Football Pitch Booking</h3>
+            <p>A football pitch booking prototype that started as a C++ console application and was adapted into an interactive web demo.</p>
+            <div class="project-bullets"><div><b aria-hidden="true">•</b><span>Modeled pitches, teams, and booking time slots with object-oriented C++.</span></div><div><b aria-hidden="true">•</b><span>The web prototype shows availability and includes a visual player-position view.</span></div></div>
+            <div class="project-tech"><span class="chip">C++</span><span class="chip">OOP</span><span class="chip">Booking Logic</span><span class="chip">Web Prototype</span></div>
+          </div>
+          <div class="project-visual interact-art" aria-hidden="true"><div class="art-frame portfolio-overview" data-art="software">
+            <div class="art-grid"></div><div class="art-glow one"></div><div class="art-glow two"></div>
+            <div class="portfolio-overview-content"><span class="portfolio-overview-mark">GO</span><strong>GoFoo</strong><div class="portfolio-overview-tags"><span>Pitch selection</span><span>Time slots</span><span>Player positions</span></div></div>
+            <div class="art-caption"><div><small>Project overview</small><strong>Software Engineering</strong></div><span>↗</span></div>
+          </div></div>
+        </article>
+        <article class="project-slide reveal" data-type="cyber" id="sqli-academy">
+          <div class="project-copy">
+            <div class="project-index">04 / 07</div><div class="project-label">Cybersecurity Education</div>
+            <h3>SQLi Academy</h3>
+            <p>A beginner-friendly interactive prototype about why unsafe database queries are a web security risk.</p>
+            <div class="project-bullets"><div><b aria-hidden="true">•</b><span>Designed a game-style learning experience with a guide character and progressive feedback.</span></div><div><b aria-hidden="true">•</b><span>Focused the content on awareness and the importance of safe query handling.</span></div></div>
+            <div class="project-tech"><span class="chip">Web Security</span><span class="chip">Security Awareness</span><span class="chip">Interactive Learning</span></div>
+          </div>
+          <div class="project-visual interact-art" aria-hidden="true"><div class="art-frame portfolio-overview" data-art="cyber">
+            <div class="art-grid"></div><div class="art-glow one"></div><div class="art-glow two"></div>
+            <div class="portfolio-overview-content"><span class="portfolio-overview-mark">SQL</span><strong>SQLi Academy</strong><div class="portfolio-overview-tags"><span>Security awareness</span><span>Safe query handling</span><span>Learning prototype</span></div></div>
+            <div class="art-caption"><div><small>Project overview</small><strong>Cybersecurity Education</strong></div><span>↗</span></div>
+          </div></div>
+        </article>
         <article class="project-slide reveal" data-type="data">
           <div class="project-copy">
-            <div class="project-index">01 / 03</div><div class="project-label">Data Analysis &amp; Insights</div>
+            <div class="project-index">05 / 07</div><div class="project-label">Data Analysis &amp; Insights</div>
             <h3>Steam Games Analytics Dashboard</h3>
             <p>I took a large Steam games dataset and turned it into an interactive analytical experience — built to make trends, ratings, playtime, pricing, genres, and platform patterns easier to see and understand.</p>
             <div class="project-bullets"><div><b>•</b><span>Cleaned and explored real-world game data.</span></div><div><b>•</b><span>Built visual analysis and interactive filtering.</span></div><div><b>•</b><span>Focused on insights a viewer can understand quickly.</span></div></div>
@@ -649,7 +718,7 @@
 
         <article class="project-slide reveal" data-type="software">
           <div class="project-copy">
-            <div class="project-index">02 / 03</div><div class="project-label">Software Engineering</div>
+            <div class="project-index">06 / 07</div><div class="project-label">Software Engineering</div>
             <h3>2048 — Built in C++</h3>
             <p>A C++ implementation of 2048 built around clear game logic, board state management, input handling, and reusable object-oriented structure.</p>
             <div class="project-bullets"><div><b>•</b><span>Game logic and board state management.</span></div><div><b>•</b><span>Input handling and tile merging.</span></div><div><b>•</b><span>Structured C++ code with reusable logic.</span></div></div>
@@ -663,7 +732,7 @@
 
         <article class="project-slide reveal" data-type="cyber">
           <div class="project-copy">
-            <div class="project-index">03 / 03</div><div class="project-label">Software &amp; Security</div>
+            <div class="project-index">07 / 07</div><div class="project-label">Software &amp; Security</div>
             <h3>Credit Card Validator &amp; Type Detector</h3>
             <p>A compact C++ utility that validates card numbers and identifies supported card types using checksum logic and pattern-based detection — a simple project with a security-minded edge.</p>
             <div class="project-bullets"><div><b>•</b><span>Input validation and error handling.</span></div><div><b>•</b><span>Luhn-style checksum logic.</span></div><div><b>•</b><span>Pattern-based card type detection.</span></div></div>
