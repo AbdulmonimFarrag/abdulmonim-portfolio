@@ -543,22 +543,33 @@
   --edge:clamp(22px,var(--x),max(22px,calc((100vw - 960px) / 2 - 23px)));
   color:#bfdbfe; opacity:.33; text-shadow:0 0 9px currentColor;
   font:600 .82rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  animation:ambient-drift 20s ease-in-out var(--delay) infinite;
+  --drift-time:9s; --sway:9px; --lift:-32px;
+  animation:ambient-drift var(--drift-time) ease-in-out var(--delay) infinite;
 }
 .ambient-mote.l { left:var(--edge); }
-.ambient-mote.r { right:var(--edge); translate:50% -50%; animation-direction:reverse; animation-duration:23s; }
+.ambient-mote.r { right:var(--edge); translate:50% -50%; animation-direction:reverse; --drift-time:12s; --sway:-9px; --lift:-29px; }
 .ambient-mote.violet { color:#c4b5fd; }
 .ambient-mote.cyan { color:#67e8f9; }
 .ambient-mote.tech { font-size:.73rem; opacity:.29; }
 @keyframes ambient-drift {
-  0%,100% { transform:translate(-2px,0) rotate(-4deg); }
-  50% { transform:translate(4px,-10px) rotate(4deg); }
+  0%,100% { transform:translate(0,4px) rotate(-6deg); }
+  50% { transform:translate(var(--sway),var(--lift)) rotate(6deg); }
 }
 @media (max-width:820px) {
   .ambient-mote.tech { display:none; }
-  .ambient-mote { --edge:calc(7px + var(--x) / 4); opacity:.23; font-size:.73rem; }
+  .ambient-mote { --edge:calc(7px + var(--x) / 4); opacity:.23; font-size:.73rem; --lift:-21px; }
 }
-@media (prefers-reduced-motion:reduce) { .ambient-mote { animation:none; } }
+#ambientField[data-motion="paused"] .ambient-mote { animation-play-state:paused; }
+.hero-ambient-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 16px; margin-top:23px; }
+.hero-ambient-controls .scroll-cue { margin-top:0; }
+.ambient-motion-toggle { font:inherit; font-size:.76rem; color:var(--muted); background:transparent; border:1px solid var(--border); border-radius:999px; padding:6px 10px; cursor:pointer; }
+.ambient-motion-toggle:hover { color:#eef3fb; }
+.ambient-motion-toggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) {
+  #ambientField[data-motion="playing"] .ambient-mote {
+    animation:ambient-drift var(--drift-time) ease-in-out var(--delay) infinite !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -609,7 +620,10 @@
           <div class="experience-inline"><strong>2+</strong><span>Years of continuous learning, hands-on projects, and growing experience across software engineering, data analysis, and cybersecurity.</span></div>
           <div class="cta-row"><a class="btn btn-primary" href="#projects">View My Work →</a><a class="btn btn-secondary" href="mailto:abada.farrag94@gmail.com">Let's Connect</a><a class="btn btn-secondary" href="https://github.com/AbdulmonimFarrag" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           <div class="socials"><a href="https://www.linkedin.com/in/abdulmonim-farrag-45b9a7415/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="mailto:abada.farrag94@gmail.com" aria-label="Email">✉</a></div>
-          <div class="scroll-cue"><i></i>Scroll to explore</div>
+          <div class="hero-ambient-controls">
+            <div class="scroll-cue"><i></i>Scroll to explore</div>
+            <button class="ambient-motion-toggle" id="ambientMotionToggle" type="button" hidden>Pause background motion</button>
+          </div>
         </div>
       </div>
     </section>
@@ -869,6 +883,26 @@
       });
     }, { rootMargin: '-28% 0px -57% 0px' });
     sections.forEach(section => sectionObserver.observe(section));
+
+    const ambientMotionButton = qs('#ambientMotionToggle');
+    const ambientMotionLayer = qs('#ambientField');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ambientMotionOverride = null;
+    function syncAmbientMotion(){
+      const playing = ambientMotionOverride ?? !reducedMotion.matches;
+      ambientMotionLayer.dataset.motion = playing ? 'playing' : 'paused';
+      ambientMotionButton.textContent = playing ? 'Pause background motion' : 'Play background motion';
+    }
+    ambientMotionButton.addEventListener('click', () => {
+      ambientMotionOverride = ambientMotionLayer.dataset.motion !== 'playing';
+      syncAmbientMotion();
+    });
+    reducedMotion.addEventListener('change', () => {
+      ambientMotionOverride = null;
+      syncAmbientMotion();
+    });
+    syncAmbientMotion();
+    ambientMotionButton.hidden = false;
 
     // Automatic in-card generation: hover is only the trigger. Elements are born and move on their own.
     const fxGlyphs={software:['</>','{}','C++','API','UML','λ','if()'],data:['SQL','Σ','▥','01','df[]','↗','KPIs'],cyber:['SOC','01','IDS','::','⚠','LOG','NET'],experience:['+2','↗','build','learn','∞'],about:['build','analyze','secure','01'],contact:['@','↗','mail','hi']};
