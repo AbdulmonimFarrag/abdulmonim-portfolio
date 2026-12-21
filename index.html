@@ -539,25 +539,38 @@
 </style>
 <style id="steady-ambient-style">
 .ambient-mote {
-  position:absolute; top:var(--y); translate:-50% -50%;
-  --edge:clamp(22px,var(--x),max(22px,calc((100vw - 960px) / 2 - 23px)));
-  color:#bfdbfe; opacity:.33; text-shadow:0 0 9px currentColor;
+  position:absolute; left:clamp(30px,var(--x),calc(100% - 30px)); top:clamp(30px,var(--y),calc(100% - 30px));
+  translate:-50% -50%; --travel:21px; --diagonal:15px; --direction:normal;
+  color:#bfdbfe; opacity:.43; text-shadow:0 0 9px currentColor;
   font:600 .82rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  --drift-time:9s; --sway:9px; --lift:-32px;
-  animation:ambient-drift var(--drift-time) ease-in-out var(--delay) infinite;
+  animation:ambient-drift var(--drift-time) linear var(--delay) infinite var(--direction);
 }
-.ambient-mote.l { left:var(--edge); }
-.ambient-mote.r { right:var(--edge); translate:50% -50%; animation-direction:reverse; --drift-time:12s; --sway:-9px; --lift:-29px; }
+.ambient-mote.reverse { --direction:reverse; }
 .ambient-mote.violet { color:#c4b5fd; }
 .ambient-mote.cyan { color:#67e8f9; }
-.ambient-mote.tech { font-size:.73rem; opacity:.29; }
+.ambient-mote.tech { font-size:.72rem; }
+.ambient-mote.subtle { opacity:.25; }
+.ambient-mote.shape { width:11px; height:11px; }
+.ambient-mote.ring { border:1px solid currentColor; border-radius:50%; }
+.ambient-mote.diamond { border:1px solid currentColor; border-radius:2px; rotate:45deg; width:8px; height:8px; }
+.ambient-mote.orbit { width:15px; height:7px; border:1px solid currentColor; border-radius:50%; rotate:-28deg; }
+.ambient-mote.orbit::after { content:""; position:absolute; top:-2px; right:1px; width:3px; height:3px; border-radius:50%; background:currentColor; }
+.ambient-mote.hex { background:currentColor; clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%); }
+.ambient-mote.triangle { background:currentColor; clip-path:polygon(50% 0,100% 95%,0 95%); }
+.ambient-mote.spark { background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
 @keyframes ambient-drift {
-  0%,100% { transform:translate(0,4px) rotate(-6deg); }
-  50% { transform:translate(var(--sway),var(--lift)) rotate(6deg); }
+  0%,100% { transform:translateX(var(--travel)); }
+  12.5% { transform:translate(var(--diagonal),var(--diagonal)); }
+  25% { transform:translateY(var(--travel)); }
+  37.5% { transform:translate(calc(-1 * var(--diagonal)),var(--diagonal)); }
+  50% { transform:translateX(calc(-1 * var(--travel))); }
+  62.5% { transform:translate(calc(-1 * var(--diagonal)),calc(-1 * var(--diagonal))); }
+  75% { transform:translateY(calc(-1 * var(--travel))); }
+  87.5% { transform:translate(var(--diagonal),calc(-1 * var(--diagonal))); }
 }
-@media (max-width:820px) {
-  .ambient-mote.tech { display:none; }
-  .ambient-mote { --edge:calc(7px + var(--x) / 4); opacity:.23; font-size:.73rem; --lift:-21px; }
+@media (max-width:640px) {
+  .ambient-mote { --travel:15px; --diagonal:11px; opacity:.29; }
+  .ambient-mote.subtle { opacity:.20; }
 }
 #ambientField[data-motion="paused"] .ambient-mote { animation-play-state:paused; }
 .hero-ambient-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 16px; margin-top:23px; }
@@ -567,31 +580,46 @@
 .ambient-motion-toggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) {
   #ambientField[data-motion="playing"] .ambient-mote {
-    animation:ambient-drift var(--drift-time) ease-in-out var(--delay) infinite !important;
+    animation:ambient-drift var(--drift-time) linear var(--delay) infinite var(--direction) !important;
   }
 }
 </style>
 </head>
 <body>
   <div class="ambient-field" id="ambientField" aria-hidden="true">
-    <span class="ambient-mote l violet" style="--x:9vw;--y:13%;--delay:-0s">✧</span>
-    <span class="ambient-mote r blue" style="--x:10vw;--y:15%;--delay:-2s">✦</span>
-    <span class="ambient-mote l blue tech" style="--x:13vw;--y:24%;--delay:-6s">&lt;/&gt;</span>
-    <span class="ambient-mote r cyan tech" style="--x:16vw;--y:26%;--delay:-8s">SQL</span>
-    <span class="ambient-mote l cyan" style="--x:5vw;--y:34%;--delay:-7s">·</span>
-    <span class="ambient-mote r violet" style="--x:4vw;--y:36%;--delay:-4s">◇</span>
-    <span class="ambient-mote l violet" style="--x:16vw;--y:43%;--delay:-4s">◇</span>
-    <span class="ambient-mote r violet tech" style="--x:11vw;--y:44%;--delay:-10s">{}</span>
-    <span class="ambient-mote l violet tech" style="--x:9vw;--y:55%;--delay:-9s">C++</span>
-    <span class="ambient-mote r blue" style="--x:6vw;--y:56%;--delay:-7s">✧</span>
-    <span class="ambient-mote l blue" style="--x:5vw;--y:66%;--delay:-3s">✦</span>
-    <span class="ambient-mote r blue tech" style="--x:15vw;--y:67%;--delay:-3s">SOC</span>
-    <span class="ambient-mote l cyan tech" style="--x:14vw;--y:74%;--delay:-12s">{}</span>
-    <span class="ambient-mote r cyan" style="--x:5vw;--y:76%;--delay:-12s">·</span>
-    <span class="ambient-mote l violet" style="--x:10vw;--y:84%;--delay:-6s">·</span>
-    <span class="ambient-mote r violet tech" style="--x:13vw;--y:86%;--delay:-5s">&lt;/&gt;</span>
-    <span class="ambient-mote l cyan" style="--x:6vw;--y:93%;--delay:-10s">✧</span>
-    <span class="ambient-mote r violet" style="--x:8vw;--y:93%;--delay:-11s">✧</span>
+    <span class="ambient-mote blue shape spark" style="--x:7%;--y:13%;--drift-time:8s;--delay:-0s"></span>
+    <span class="ambient-mote cyan shape ring subtle reverse" style="--x:25%;--y:16%;--drift-time:9s;--delay:-7s"></span>
+    <span class="ambient-mote violet subtle" style="--x:45%;--y:12%;--drift-time:10s;--delay:-2s">✦</span>
+    <span class="ambient-mote blue shape diamond subtle reverse" style="--x:65%;--y:15%;--drift-time:11s;--delay:-9s"></span>
+    <span class="ambient-mote violet tech" style="--x:84%;--y:12%;--drift-time:12s;--delay:-4s">{}</span>
+    <span class="ambient-mote cyan shape orbit reverse" style="--x:94%;--y:18%;--drift-time:8s;--delay:-11s"></span>
+    <span class="ambient-mote violet tech" style="--x:13%;--y:29%;--drift-time:9s;--delay:-6s">&lt;/&gt;</span>
+    <span class="ambient-mote blue shape hex subtle reverse" style="--x:31%;--y:31%;--drift-time:10s;--delay:-1s"></span>
+    <span class="ambient-mote violet shape triangle subtle" style="--x:53%;--y:26%;--drift-time:11s;--delay:-8s"></span>
+    <span class="ambient-mote cyan tech subtle reverse" style="--x:72%;--y:29%;--drift-time:12s;--delay:-3s">SQL</span>
+    <span class="ambient-mote blue shape spark" style="--x:88%;--y:32%;--drift-time:8s;--delay:-10s"></span>
+    <span class="ambient-mote cyan shape hex reverse" style="--x:6%;--y:43%;--drift-time:9s;--delay:-5s"></span>
+    <span class="ambient-mote violet" style="--x:21%;--y:47%;--drift-time:10s;--delay:-0s">✧</span>
+    <span class="ambient-mote blue shape orbit subtle reverse" style="--x:39%;--y:40%;--drift-time:11s;--delay:-7s"></span>
+    <span class="ambient-mote violet shape ring subtle" style="--x:59%;--y:47%;--drift-time:12s;--delay:-2s"></span>
+    <span class="ambient-mote cyan shape triangle reverse" style="--x:79%;--y:43%;--drift-time:8s;--delay:-9s"></span>
+    <span class="ambient-mote blue" style="--x:94%;--y:48%;--drift-time:9s;--delay:-4s">◆</span>
+    <span class="ambient-mote blue tech reverse" style="--x:12%;--y:59%;--drift-time:10s;--delay:-11s">C++</span>
+    <span class="ambient-mote cyan shape diamond subtle" style="--x:29%;--y:62%;--drift-time:11s;--delay:-6s"></span>
+    <span class="ambient-mote violet shape spark subtle reverse" style="--x:48%;--y:59%;--drift-time:12s;--delay:-1s"></span>
+    <span class="ambient-mote cyan tech subtle" style="--x:66%;--y:63%;--drift-time:8s;--delay:-8s">{}</span>
+    <span class="ambient-mote blue shape ring reverse" style="--x:84%;--y:58%;--drift-time:9s;--delay:-3s"></span>
+    <span class="ambient-mote violet shape triangle" style="--x:6%;--y:75%;--drift-time:10s;--delay:-10s"></span>
+    <span class="ambient-mote blue shape orbit reverse" style="--x:23%;--y:80%;--drift-time:11s;--delay:-5s"></span>
+    <span class="ambient-mote cyan subtle" style="--x:40%;--y:72%;--drift-time:12s;--delay:-0s">✦</span>
+    <span class="ambient-mote violet shape hex subtle reverse" style="--x:58%;--y:77%;--drift-time:8s;--delay:-7s"></span>
+    <span class="ambient-mote blue subtle" style="--x:75%;--y:73%;--drift-time:9s;--delay:-2s">✧</span>
+    <span class="ambient-mote cyan tech reverse" style="--x:92%;--y:78%;--drift-time:10s;--delay:-9s">SOC</span>
+    <span class="ambient-mote cyan shape ring" style="--x:13%;--y:90%;--drift-time:11s;--delay:-4s"></span>
+    <span class="ambient-mote violet shape diamond subtle reverse" style="--x:34%;--y:91%;--drift-time:12s;--delay:-11s"></span>
+    <span class="ambient-mote blue shape orbit subtle" style="--x:55%;--y:89%;--drift-time:8s;--delay:-6s"></span>
+    <span class="ambient-mote cyan shape spark subtle reverse" style="--x:74%;--y:90%;--drift-time:9s;--delay:-1s"></span>
+    <span class="ambient-mote violet shape hex" style="--x:89%;--y:91%;--drift-time:10s;--delay:-8s"></span>
   </div>
 
   <a class="skip-link" href="#main" style="position:fixed;left:14px;top:14px;transform:translateY(-160%);z-index:2000;background:#fff;color:#000;padding:9px 12px;border-radius:9px;transition:transform .2s">Skip to content</a>
