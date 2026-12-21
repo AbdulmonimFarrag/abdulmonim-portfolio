@@ -490,7 +490,7 @@
 
 /* Ambient canvas: independent of page containers and full viewport. */
 .ambient-field{position:fixed!important;inset:0!important;pointer-events:none!important;z-index:1!important;overflow:hidden!important;width:100vw!important;height:100vh!important;}
-
+#ambientCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;}
 
 
     /* Project overview cards share the existing art frame and type themes. */
@@ -537,90 +537,9 @@
 #home .btn:focus-visible, #contact .contact-links a:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 @media(max-width:480px) { #home h1 { font-size:clamp(2.2rem,10vw,3rem); } #home .cta-row { gap:8px; } #home .cta-row .btn { padding-inline:12px; } #home .experience-inline { max-width:315px; } }
 </style>
-<style id="steady-ambient-style">
-.ambient-mote {
-  position:absolute; left:clamp(30px,var(--x),calc(100% - 30px)); top:clamp(30px,var(--y),calc(100% - 30px));
-  translate:-50% -50%; --travel:21px; --diagonal:15px; --direction:normal;
-  color:#bfdbfe; opacity:.43; text-shadow:0 0 9px currentColor;
-  font:600 .82rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  animation:ambient-drift var(--drift-time) linear var(--delay) infinite var(--direction);
-}
-.ambient-mote.reverse { --direction:reverse; }
-.ambient-mote.violet { color:#c4b5fd; }
-.ambient-mote.cyan { color:#67e8f9; }
-.ambient-mote.tech { font-size:.72rem; }
-.ambient-mote.subtle { opacity:.25; }
-.ambient-mote.shape { width:11px; height:11px; }
-.ambient-mote.ring { border:1px solid currentColor; border-radius:50%; }
-.ambient-mote.diamond { border:1px solid currentColor; border-radius:2px; rotate:45deg; width:8px; height:8px; }
-.ambient-mote.orbit { width:15px; height:7px; border:1px solid currentColor; border-radius:50%; rotate:-28deg; }
-.ambient-mote.orbit::after { content:""; position:absolute; top:-2px; right:1px; width:3px; height:3px; border-radius:50%; background:currentColor; }
-.ambient-mote.hex { background:currentColor; clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%); }
-.ambient-mote.triangle { background:currentColor; clip-path:polygon(50% 0,100% 95%,0 95%); }
-.ambient-mote.spark { background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
-@keyframes ambient-drift {
-  0%,100% { transform:translateX(var(--travel)); }
-  12.5% { transform:translate(var(--diagonal),var(--diagonal)); }
-  25% { transform:translateY(var(--travel)); }
-  37.5% { transform:translate(calc(-1 * var(--diagonal)),var(--diagonal)); }
-  50% { transform:translateX(calc(-1 * var(--travel))); }
-  62.5% { transform:translate(calc(-1 * var(--diagonal)),calc(-1 * var(--diagonal))); }
-  75% { transform:translateY(calc(-1 * var(--travel))); }
-  87.5% { transform:translate(var(--diagonal),calc(-1 * var(--diagonal))); }
-}
-@media (max-width:640px) {
-  .ambient-mote { --travel:15px; --diagonal:11px; opacity:.29; }
-  .ambient-mote.subtle { opacity:.20; }
-}
-#ambientField[data-motion="paused"] .ambient-mote { animation-play-state:paused; }
-.hero-ambient-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 16px; margin-top:23px; }
-.hero-ambient-controls .scroll-cue { margin-top:0; }
-.ambient-motion-toggle { font:inherit; font-size:.76rem; color:var(--muted); background:transparent; border:1px solid var(--border); border-radius:999px; padding:6px 10px; cursor:pointer; }
-.ambient-motion-toggle:hover { color:#eef3fb; }
-.ambient-motion-toggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
-@media (prefers-reduced-motion:reduce) {
-  #ambientField[data-motion="playing"] .ambient-mote {
-    animation:ambient-drift var(--drift-time) linear var(--delay) infinite var(--direction) !important;
-  }
-}
-</style>
 </head>
 <body>
-  <div class="ambient-field" id="ambientField" aria-hidden="true">
-    <span class="ambient-mote blue shape spark" style="--x:7%;--y:13%;--drift-time:8s;--delay:-0s"></span>
-    <span class="ambient-mote cyan shape ring subtle reverse" style="--x:25%;--y:16%;--drift-time:9s;--delay:-7s"></span>
-    <span class="ambient-mote violet subtle" style="--x:45%;--y:12%;--drift-time:10s;--delay:-2s">✦</span>
-    <span class="ambient-mote blue shape diamond subtle reverse" style="--x:65%;--y:15%;--drift-time:11s;--delay:-9s"></span>
-    <span class="ambient-mote violet tech" style="--x:84%;--y:12%;--drift-time:12s;--delay:-4s">{}</span>
-    <span class="ambient-mote cyan shape orbit reverse" style="--x:94%;--y:18%;--drift-time:8s;--delay:-11s"></span>
-    <span class="ambient-mote violet tech" style="--x:13%;--y:29%;--drift-time:9s;--delay:-6s">&lt;/&gt;</span>
-    <span class="ambient-mote blue shape hex subtle reverse" style="--x:31%;--y:31%;--drift-time:10s;--delay:-1s"></span>
-    <span class="ambient-mote violet shape triangle subtle" style="--x:53%;--y:26%;--drift-time:11s;--delay:-8s"></span>
-    <span class="ambient-mote cyan tech subtle reverse" style="--x:72%;--y:29%;--drift-time:12s;--delay:-3s">SQL</span>
-    <span class="ambient-mote blue shape spark" style="--x:88%;--y:32%;--drift-time:8s;--delay:-10s"></span>
-    <span class="ambient-mote cyan shape hex reverse" style="--x:6%;--y:43%;--drift-time:9s;--delay:-5s"></span>
-    <span class="ambient-mote violet" style="--x:21%;--y:47%;--drift-time:10s;--delay:-0s">✧</span>
-    <span class="ambient-mote blue shape orbit subtle reverse" style="--x:39%;--y:40%;--drift-time:11s;--delay:-7s"></span>
-    <span class="ambient-mote violet shape ring subtle" style="--x:59%;--y:47%;--drift-time:12s;--delay:-2s"></span>
-    <span class="ambient-mote cyan shape triangle reverse" style="--x:79%;--y:43%;--drift-time:8s;--delay:-9s"></span>
-    <span class="ambient-mote blue" style="--x:94%;--y:48%;--drift-time:9s;--delay:-4s">◆</span>
-    <span class="ambient-mote blue tech reverse" style="--x:12%;--y:59%;--drift-time:10s;--delay:-11s">C++</span>
-    <span class="ambient-mote cyan shape diamond subtle" style="--x:29%;--y:62%;--drift-time:11s;--delay:-6s"></span>
-    <span class="ambient-mote violet shape spark subtle reverse" style="--x:48%;--y:59%;--drift-time:12s;--delay:-1s"></span>
-    <span class="ambient-mote cyan tech subtle" style="--x:66%;--y:63%;--drift-time:8s;--delay:-8s">{}</span>
-    <span class="ambient-mote blue shape ring reverse" style="--x:84%;--y:58%;--drift-time:9s;--delay:-3s"></span>
-    <span class="ambient-mote violet shape triangle" style="--x:6%;--y:75%;--drift-time:10s;--delay:-10s"></span>
-    <span class="ambient-mote blue shape orbit reverse" style="--x:23%;--y:80%;--drift-time:11s;--delay:-5s"></span>
-    <span class="ambient-mote cyan subtle" style="--x:40%;--y:72%;--drift-time:12s;--delay:-0s">✦</span>
-    <span class="ambient-mote violet shape hex subtle reverse" style="--x:58%;--y:77%;--drift-time:8s;--delay:-7s"></span>
-    <span class="ambient-mote blue subtle" style="--x:75%;--y:73%;--drift-time:9s;--delay:-2s">✧</span>
-    <span class="ambient-mote cyan tech reverse" style="--x:92%;--y:78%;--drift-time:10s;--delay:-9s">SOC</span>
-    <span class="ambient-mote cyan shape ring" style="--x:13%;--y:90%;--drift-time:11s;--delay:-4s"></span>
-    <span class="ambient-mote violet shape diamond subtle reverse" style="--x:34%;--y:91%;--drift-time:12s;--delay:-11s"></span>
-    <span class="ambient-mote blue shape orbit subtle" style="--x:55%;--y:89%;--drift-time:8s;--delay:-6s"></span>
-    <span class="ambient-mote cyan shape spark subtle reverse" style="--x:74%;--y:90%;--drift-time:9s;--delay:-1s"></span>
-    <span class="ambient-mote violet shape hex" style="--x:89%;--y:91%;--drift-time:10s;--delay:-8s"></span>
-  </div>
+  <div class="ambient-field" id="ambientField" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main" style="position:fixed;left:14px;top:14px;transform:translateY(-160%);z-index:2000;background:#fff;color:#000;padding:9px 12px;border-radius:9px;transition:transform .2s">Skip to content</a>
 
@@ -648,10 +567,7 @@
           <div class="experience-inline"><strong>2+</strong><span>Years of continuous learning, hands-on projects, and growing experience across software engineering, data analysis, and cybersecurity.</span></div>
           <div class="cta-row"><a class="btn btn-primary" href="#projects">View My Work →</a><a class="btn btn-secondary" href="mailto:abada.farrag94@gmail.com">Let's Connect</a><a class="btn btn-secondary" href="https://github.com/AbdulmonimFarrag" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           <div class="socials"><a href="https://www.linkedin.com/in/abdulmonim-farrag-45b9a7415/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="mailto:abada.farrag94@gmail.com" aria-label="Email">✉</a></div>
-          <div class="hero-ambient-controls">
-            <div class="scroll-cue"><i></i>Scroll to explore</div>
-            <button class="ambient-motion-toggle" id="ambientMotionToggle" type="button" hidden>Pause background motion</button>
-          </div>
+          <div class="scroll-cue"><i></i>Scroll to explore</div>
         </div>
       </div>
     </section>
@@ -912,25 +828,119 @@
     }, { rootMargin: '-28% 0px -57% 0px' });
     sections.forEach(section => sectionObserver.observe(section));
 
-    const ambientMotionButton = qs('#ambientMotionToggle');
-    const ambientMotionLayer = qs('#ambientField');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let ambientMotionOverride = null;
-    function syncAmbientMotion(){
-      const playing = ambientMotionOverride ?? !reducedMotion.matches;
-      ambientMotionLayer.dataset.motion = playing ? 'playing' : 'paused';
-      ambientMotionButton.textContent = playing ? 'Pause background motion' : 'Play background motion';
+    // Full-viewport ambient motion: independent canvas layer, intentionally visible and slow.
+    const ambientField = qs('#ambientField');
+    ambientField.innerHTML = '<canvas id="ambientCanvas" aria-hidden="true"></canvas>';
+    const ambientCanvas = qs('#ambientCanvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+
+    const ambientGlyphs = [
+      {t:'</>', c:'#a78bfa'}, {t:'{}', c:'#8b5cf6'}, {t:'C++', c:'#60a5fa'}, {t:'PY', c:'#67e8f9'},
+      {t:'SQL', c:'#67e8f9'}, {t:'DB', c:'#5eead4'}, {t:'SOC', c:'#a78bfa'}, {t:'API', c:'#93c5fd'},
+      {t:'01', c:'#7dd3fc'}, {t:'10', c:'#93c5fd'}, {t:'<>', c:'#c4b5fd'}, {t:'[]', c:'#67e8f9'},
+      {t:'⌁', c:'#7dd3fc'}, {t:'λ', c:'#a78bfa'}, {t:'↗', c:'#67e8f9'}, {t:'LOCK', c:'#c4b5fd'}
+    ];
+    const spaceGlyphs = [
+      {t:'✦', c:'#d8b4fe'}, {t:'✧', c:'#bfdbfe'}, {t:'★', c:'#e0e7ff'}, {t:'☆', c:'#c4b5fd'},
+      {t:'⋆', c:'#bae6fd'}, {t:'◇', c:'#ddd6fe'}, {t:'◌', c:'#a5f3fc'}, {t:'☄', c:'#c4b5fd'}
+    ];
+    const particles = [];
+    const rand = (a,b)=>Math.random()*(b-a)+a;
+    let DPR = 1;
+    let W = innerWidth, H = innerHeight;
+
+    function resizeAmbientCanvas(){
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(320, innerWidth); H = Math.max(420, innerHeight);
+      ambientCanvas.width = Math.floor(W * DPR);
+      ambientCanvas.height = Math.floor(H * DPR);
+      ambientCanvas.style.width = W+'px';
+      ambientCanvas.style.height = H+'px';
+      ambientCtx.setTransform(DPR,0,0,DPR,0,0);
     }
-    ambientMotionButton.addEventListener('click', () => {
-      ambientMotionOverride = ambientMotionLayer.dataset.motion !== 'playing';
-      syncAmbientMotion();
-    });
-    reducedMotion.addEventListener('change', () => {
-      ambientMotionOverride = null;
-      syncAmbientMotion();
-    });
-    syncAmbientMotion();
-    ambientMotionButton.hidden = false;
+
+    function spawnParticle(p, initial=false){
+      const fromEdge = Math.floor(rand(0,4));
+      const pad = 34;
+      let x,y,dx,dy;
+      if(fromEdge===0){ x=rand(pad,W-pad); y=-pad; dx=rand(-.22,.22); dy=1; }
+      else if(fromEdge===1){ x=W+pad; y=rand(pad,H-pad); dx=-1; dy=rand(-.22,.22); }
+      else if(fromEdge===2){ x=rand(pad,W-pad); y=H+pad; dx=rand(-.22,.22); dy=-1; }
+      else { x=-pad; y=rand(pad,H-pad); dx=1; dy=rand(-.22,.22); }
+      const m=Math.hypot(dx,dy)||1;
+      const speed=rand(.035,.065); // slow, calm movement
+      p.x=x; p.y=y; p.vx=dx/m*speed; p.vy=dy/m*speed;
+      p.phase=rand(0,Math.PI*2);
+      p.size=rand(10,18);
+      p.alpha=rand(.28,.52);
+      p.rot=rand(-.15,.15);
+      p.spin=rand(-.00016,.00016);
+      p.kind=Math.random()<.48?'space':'tech';
+      const pool=p.kind==='space'?spaceGlyphs:ambientGlyphs;
+      p.g=pool[Math.floor(Math.random()*pool.length)];
+      p.delay=initial?rand(0,1800):rand(250,1500);
+      p.active=true;
+      p.started=performance.now()+p.delay;
+    }
+
+    function initAmbient(){
+      particles.length=0;
+      const count = W < 700 ? 20 : 34;
+      for(let i=0;i<count;i++){
+        const p={x:0,y:0,vx:0,vy:0,phase:0,size:14,alpha:.4,rot:0,spin:0,g:null,active:false,started:0};
+        // Start spread throughout the visible field, then drift naturally toward edges.
+        p.x=rand(25,W-25); p.y=rand(25,H-25); p.vx=rand(-.045,.045); p.vy=rand(-.045,.045);
+        if(Math.hypot(p.vx,p.vy)<.028){ p.vx += .035; }
+        p.phase=rand(0,Math.PI*2); p.size=rand(10,18); p.alpha=rand(.28,.52); p.rot=rand(-.2,.2); p.spin=rand(-.00016,.00016);
+        p.kind=Math.random()<.48?'space':'tech';
+        const pool=p.kind==='space'?spaceGlyphs:ambientGlyphs; p.g=pool[Math.floor(Math.random()*pool.length)];
+        p.active=true;
+        particles.push(p);
+      }
+    }
+
+    function drawGlowText(text,x,y,size,color,alpha,rot=0){
+      ambientCtx.save();
+      ambientCtx.translate(x,y); ambientCtx.rotate(rot);
+      ambientCtx.font=`600 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      ambientCtx.textAlign='center'; ambientCtx.textBaseline='middle';
+      ambientCtx.globalAlpha=alpha;
+      ambientCtx.shadowBlur=18; ambientCtx.shadowColor=color;
+      ambientCtx.fillStyle=color;
+      ambientCtx.fillText(text,0,0);
+      ambientCtx.shadowBlur=0;
+      ambientCtx.globalAlpha=alpha*.42;
+      ambientCtx.fillText(text,0,0);
+      ambientCtx.restore();
+    }
+
+    function drawAmbient(ts){
+      ambientCtx.clearRect(0,0,W,H);
+      for(const p of particles){
+        if(!p.active) continue;
+        if(performance.now()<p.started) continue;
+        p.x += p.vx; p.y += p.vy;
+        p.rot += p.spin;
+        // Gentle edge fading, only at the actual viewport edge.
+        const edge=50;
+        const dist=Math.min(p.x, W-p.x, p.y, H-p.y);
+        let edgeAlpha=1;
+        if(dist<edge) edgeAlpha=Math.max(.02,dist/edge);
+        if(p.x < -18 || p.x > W+18 || p.y < -18 || p.y > H+18){
+          spawnParticle(p,false);
+          // after spawnParticle, park it just outside an edge until its delay finishes
+          continue;
+        }
+        const breathe=.92 + Math.sin(ts*.00045+p.phase)*.08;
+        drawGlowText(p.g.t,p.x,p.y,p.size,p.g.c,p.alpha*edgeAlpha*breathe,p.rot);
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+
+    resizeAmbientCanvas();
+    initAmbient();
+    requestAnimationFrame(drawAmbient);
+    window.addEventListener('resize', ()=>{resizeAmbientCanvas(); initAmbient();});
 
     // Automatic in-card generation: hover is only the trigger. Elements are born and move on their own.
     const fxGlyphs={software:['</>','{}','C++','API','UML','λ','if()'],data:['SQL','Σ','▥','01','df[]','↗','KPIs'],cyber:['SOC','01','IDS','::','⚠','LOG','NET'],experience:['+2','↗','build','learn','∞'],about:['build','analyze','secure','01'],contact:['@','↗','mail','hi']};
